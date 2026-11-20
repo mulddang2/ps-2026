@@ -22,13 +22,14 @@ function solution(today, terms, privacies) {
     }),
   );
 
+  console.log(termMap)
   const todayTotalDays = parseDays(today);
 
   // 3. privacies 배열을 순회하며 파기 대상 번호 추출
   return privacies.reduce((acc, privacy, idx) => {
     const [dateStr, type] = privacy.split(' ');
 
-    // 수집일 총 일 수 + 약관 유효 일수 - 1 (당일까지 보관가능)
+    // 수집일 총 일 수 + 약관 유효 일수 - 1 (이날까지는 보관가능)
     const expiryDays = parseDays(dateStr) + termMap.get(type) - 1;
 
     if (todayTotalDays > expiryDays) {
